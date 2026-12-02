@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ครัวป้าแดง
 
-## Getting Started
+เว็บสั่งอาหารตามสั่งของรหัสนักศึกษา s6752410005 ลูกค้าสั่งจากมือถือ ครัวเดินสถานะทีละขั้น ยังไม่มีบัญชีผู้ใช้
 
-First, run the development server:
+## ต้องมี
+
+- Node.js 20 ขึ้นไป
+- MySQL 8 ในเครื่อง (เช่น XAMPP) หรือฐานที่อาจารย์สร้างให้แล้ว
+
+## เปิดบนเครื่อง
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Windows ใช้ `copy .env.example .env.local` บน macOS หรือ Linux ใช้ `cp .env.example .env.local`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+แก้ค่าใน `.env.local` ให้ตรงกับ MySQL ที่จะใช้
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+MYSQL_HOST=127.0.0.1
+MYSQL_PORT=3306
+MYSQL_USER=root
+MYSQL_PASSWORD=
+MYSQL_DATABASE=food_005
+```
 
-## Learn More
+จากนั้นสร้างตารางและข้อมูลเมนู แล้วเปิดเว็บ
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run db:setup
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+เปิด http://localhost:3000
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`npm run db:setup` ใช้ฐานใน `MYSQL_DATABASE` ทันทีถ้ามีอยู่แล้ว จึงรันได้บนเซิร์ฟเวอร์ที่ไม่มีสิทธิ์ `CREATE DATABASE` สคริปต์จะสร้างฐานให้เฉพาะเมื่อฐานนั้นยังไม่มี ตารางใช้ `CREATE TABLE IF NOT EXISTS` และเมนูใช้ `INSERT IGNORE` จึงรันซ้ำได้
 
-## Deploy on Vercel
+## หน้าในเว็บ
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| ทาง | ใครใช้ | ทำอะไร |
+| --- | --- | --- |
+| `/` | ลูกค้า | เลือกเมนู |
+| `/cart` | ลูกค้า | ยืนยันชื่อและสั่ง |
+| `/orders` | ลูกค้า | ตามสถานะด้วยหมายเลข เช่น `005-0001` |
+| `/vendor` | ครัว | เดินสถานะ รอทำ → กำลังทำ → พร้อมรับ → รับแล้ว |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ฝั่งครัวไม่มีลิงก์จากเมนูลูกค้า เปิด `/vendor` โดยตรง
+
+## ฐานข้อมูล
+
+ชื่อตารางลงท้ายด้วยเลขท้ายรหัสนักศึกษา
+
+- `category_005_tb`
+- `food_005_tb`
+- `order_005_tb`
+- `order_item_005_tb`
+
+นิยามอยู่ใน `db/schema.sql` เมนูเริ่มต้นอยู่ใน `db/seed.sql` หมายเลขออเดอร์ขึ้นต้นด้วย `005-`
+
+## ขึ้น Vercel
+
+เว็บโปรดักชันอยู่ที่ https://food-ordering-delta-gray.vercel.app
+
+เว็บที่ deploy ต่อเข้า `127.0.0.1` ไม่ได้ ตอนนี้ค่าบน Vercel ยังชี้มาที่เครื่องตัวเอง หน้าเว็บจึงขึ้นว่าเชื่อมฐานข้อมูลไม่ได้ ต้องใช้ MySQL ที่เปิดจากอินเทอร์เน็ต แล้วเปลี่ยนค่าเหล่านี้ในโปรเจกต์บน Vercel ทั้ง Production และ Preview
+
+- `MYSQL_HOST`
+- `MYSQL_PORT` ค่าปกติ `3306`
+- `MYSQL_USER`
+- `MYSQL_PASSWORD`
+- `MYSQL_DATABASE` ให้ตรงกับฐานที่มีตาราง `*_005_tb` แล้ว
+
+จากนั้น deploy ใหม่ ถ้าฐานยังว่าง ให้รัน `npm run db:setup` จากเครื่องที่ต่อฐานนั้นได้ โดยใส่ค่าเดียวกันใน `.env.local`
+
+ถ้ายังไม่ได้ตั้งค่าฐาน หน้าเว็บจะขึ้นข้อความว่าเชื่อมฐานข้อมูลไม่ได้

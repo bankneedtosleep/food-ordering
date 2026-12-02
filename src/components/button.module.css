@@ -1,0 +1,83 @@
+.root {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 2px;
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.root:hover,
+.root:focus-visible {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface);
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.root:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+
+.root:disabled {
+  cursor: default;
+  opacity: 0.55;
+  transform: none;
+}
+
+.quiet {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.quiet:hover,
+.quiet:focus-visible {
+  background: var(--bg);
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+  padding-inline: 0.75rem;
+}
+
+.ghost:hover,
+.ghost:focus-visible {
+  background: transparent;
+  border-color: transparent;
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+
+  .root:active {
+    transform: none;
+  }
+}

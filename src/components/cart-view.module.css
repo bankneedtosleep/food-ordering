@@ -1,0 +1,120 @@
+.intro {
+  max-width: 38rem;
+}
+
+.kicker {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 0.15rem;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.ticket {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  padding: 0.35rem 0 0;
+  border-top: 1px dashed var(--text);
+}
+
+.line {
+  display: grid;
+  gap: 0.55rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.name {
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.unit {
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.qty {
+  min-width: 1.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.35rem 0.1rem;
+  border-top: 2px solid var(--text);
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.submit {
+  width: 100%;
+}
+
+.empty {
+  min-height: calc(100dvh - 12rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.icon {
+  width: 8.5rem;
+  height: 8.5rem;
+  object-fit: contain;
+  background: transparent;
+  animation: rise 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    animation: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .line {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .submit {
+    width: auto;
+    justify-self: start;
+  }
+}

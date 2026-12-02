@@ -1,0 +1,66 @@
+.kicker {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.number {
+  margin-top: 0.2rem;
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  line-height: 1.05;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.name {
+  margin-top: 0.35rem;
+  font-size: 1.25rem;
+}
+
+.note,
+.noteReady {
+  margin-top: 1.25rem;
+  max-width: 28rem;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.noteReady {
+  color: var(--primary);
+}
+
+.rail {
+  margin-top: 1.5rem;
+  max-width: 40rem;
+}
+
+.lines {
+  max-width: 32rem;
+  margin-top: 1.75rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
