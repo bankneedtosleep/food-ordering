@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { STATUS_NOTE } from "@/domain/order";
 import type { Order } from "@/lib/types";
@@ -11,6 +11,7 @@ import styles from "./order-lookup.module.css";
 
 export function OrderLookup({ heading = true }: { heading?: boolean }) {
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
   const { lastOrderNo } = useCart();
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -48,6 +49,7 @@ export function OrderLookup({ heading = true }: { heading?: boolean }) {
     const orderNo = value.trim();
     if (!/^005-\d{4,}$/.test(orderNo)) {
       setError("กรุณากรอกหมายเลขในรูปแบบ 005-0001");
+      inputRef.current?.focus();
       return;
     }
     router.push(`/orders/${orderNo}`);
@@ -78,8 +80,10 @@ export function OrderLookup({ heading = true }: { heading?: boolean }) {
       ) : null}
       {order ? (
         <section className={styles.saved} aria-live="polite">
-          <p className={styles.kicker}>ออเดอร์ล่าสุดในเครื่องนี้</p>
-          <p className={styles.number}>{order.orderNo}</p>
+          <div className={styles.head}>
+            <p className={styles.kicker}>ออเดอร์ล่าสุดในเครื่องนี้</p>
+            <p className={styles.number}>{order.orderNo}</p>
+          </div>
           <p className={styles.name}>{order.customerName}</p>
           <p className={order.status === "ready" ? styles.noteReady : styles.note}>{STATUS_NOTE[order.status]}</p>
           <StatusRail status={order.status} />
@@ -93,6 +97,7 @@ export function OrderLookup({ heading = true }: { heading?: boolean }) {
           <label htmlFor="order-no">หมายเลขออเดอร์</label>
           <input
             id="order-no"
+            ref={inputRef}
             name="orderNo"
             value={value}
             inputMode="text"

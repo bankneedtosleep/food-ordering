@@ -7,7 +7,7 @@
   --border: #e8ddd0;
   --sizeText: 1.0625rem;
   --sizeTextSm: 0.9375rem;
-  --sizeHeader: 6.875rem;
+  --sizeHeader: 7.8125rem;
   --sizeGutter: 1.5rem;
   --fontUi: var(--font-ui), "Noto Sans Thai", sans-serif;
   --fontDisplay: var(--font-display), var(--font-ui), serif;
@@ -16,7 +16,7 @@
 
 @media (min-width: 768px) {
   :root {
-    --sizeHeader: 5.25rem;
+    --sizeHeader: 5.75rem;
     --sizeGutter: 2.5rem;
   }
 }

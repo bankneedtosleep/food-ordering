@@ -55,9 +55,9 @@ export function MenuBoard({ categories, foods }: { categories: Category[]; foods
       </div>
       <div>
         {lastOrderNo ? (
-          <p className={styles.notice}>
-            ออเดอร์ล่าสุด {lastOrderNo} · <Link href={`/orders/${lastOrderNo}`}>ดูสถานะ</Link>
-          </p>
+          <Link className={styles.notice} href={`/orders/${lastOrderNo}`}>
+            ออเดอร์ล่าสุด {lastOrderNo} · ดูสถานะ
+          </Link>
         ) : null}
         {visible.length === 0 ? <p className={styles.empty}>ไม่มีอาหารในหมวดนี้</p> : null}
         <div className={styles.dishes} key={categoryId ?? "all"}>

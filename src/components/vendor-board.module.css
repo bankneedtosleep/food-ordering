@@ -1,15 +1,22 @@
 .filters {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.5rem;
+  flex-wrap: nowrap;
+  gap: 0.35rem 0.7rem;
   margin-top: 0.85rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
 }
 
 .filter,
 .filterActive {
   appearance: none;
+  flex: none;
   min-height: 2.75rem;
-  padding-inline: 0.35rem;
+  padding-inline: 0.15rem;
   display: inline-flex;
   align-items: center;
   border: 0;
@@ -146,6 +153,10 @@
 
 .done {
   margin-top: 1.25rem;
+}
+
+.done:not([open]) > :not(summary) {
+  display: none;
 }
 
 .done summary {

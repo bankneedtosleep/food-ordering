@@ -33,12 +33,16 @@ export function OrderTracker({ initial }: { initial: Order }) {
 
   return (
     <article>
-      <p className={styles.kicker}>หมายเลขออเดอร์</p>
-      <h1 className={styles.number}>{order.orderNo}</h1>
-      <p className={styles.name}>{order.customerName}</p>
-      <p className={styles.name}>
-        สั่งเมื่อ <time dateTime={order.createdAt}>{formatTime(order.createdAt)}</time>
-      </p>
+      <div className={styles.stub}>
+        <div className={styles.head}>
+          <p className={styles.kicker}>หมายเลขออเดอร์</p>
+          <h1 className={styles.number}>{order.orderNo}</h1>
+        </div>
+        <p className={styles.name}>{order.customerName}</p>
+        <p className={styles.when}>
+          สั่งเมื่อ <time dateTime={order.createdAt}>{formatTime(order.createdAt)}</time>
+        </p>
+      </div>
       <p className={order.status === "ready" ? styles.noteReady : styles.note} role="status" aria-live="polite">
         {STATUS_NOTE[order.status]}
       </p>

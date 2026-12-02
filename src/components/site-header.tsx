@@ -39,6 +39,7 @@ export function SiteHeader() {
           </Link>
         </nav>
       </div>
+      <div className={styles.cloth} aria-hidden="true" />
     </header>
   );
 }

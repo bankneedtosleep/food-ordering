@@ -7,6 +7,7 @@ import { formatBaht, formatCount } from "@/lib/format";
 import type { Order } from "@/lib/types";
 import { Button, ButtonLink } from "@/components/button";
 import { useCart } from "@/components/cart-provider";
+import { FoodMark } from "@/components/food-mark";
 import styles from "./cart-view.module.css";
 
 function EmptyBasket() {
@@ -76,9 +77,14 @@ export function CartView() {
           <div className={styles.ticket}>
             {items.map((item) => (
               <div key={item.foodId} className={styles.line}>
-                <div>
-                  <p className={styles.name}>{item.name}</p>
-                  <p className={styles.unit}>{formatBaht(item.priceBaht)} ต่อจาน</p>
+                <div className={styles.item}>
+                  <div className={styles.thumb}>
+                    <FoodMark foodKey={item.imageKey} />
+                  </div>
+                  <div>
+                    <p className={styles.name}>{item.name}</p>
+                    <p className={styles.unit}>{formatBaht(item.priceBaht)} ต่อจาน</p>
+                  </div>
                 </div>
                 <div className={styles.actions}>
                   <Button tone="quiet" aria-label={`ลด ${item.name}`} onClick={() => setQuantity(item.foodId, item.quantity - 1)}>
@@ -94,11 +100,11 @@ export function CartView() {
                 </div>
               </div>
             ))}
+            <p className={styles.total}>
+              <span>รวม</span>
+              <span>{formatBaht(fromSatang(totalSatang))}</span>
+            </p>
           </div>
-          <p className={styles.total}>
-            <span>รวม</span>
-            <span>{formatBaht(fromSatang(totalSatang))}</span>
-          </p>
           <div className="field">
             <label htmlFor="customer-name">ชื่อสำหรับเรียกรับอาหาร</label>
             <input
@@ -110,6 +116,9 @@ export function CartView() {
               placeholder="เช่น แอน"
               disabled={pending}
               aria-invalid={error ? true : undefined}
+              onInput={() => {
+                if (error) setError(null);
+              }}
               aria-describedby={error ? "customer-name-error" : undefined}
             />
             {error ? (

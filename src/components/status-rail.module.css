@@ -1,50 +1,93 @@
 .root {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
+  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .step {
+  position: relative;
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: 0.35rem;
-  font-size: 0.875rem;
+  min-width: 0;
+  text-align: center;
+  font-size: 0.75rem;
 }
 
-@media (min-width: 768px) {
-  .step {
-    font-size: 1rem;
-  }
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 1rem;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border);
 }
 
 .marker {
-  width: 1.75rem;
-  height: 1.75rem;
+  position: relative;
+  z-index: 1;
+  width: 2rem;
+  height: 2rem;
   display: grid;
   place-items: center;
   border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
   color: var(--text-muted);
-  font-weight: 700;
-  line-height: 1;
+}
+
+.marker svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .label {
-  line-height: 1.45;
+  line-height: 1.35;
 }
 
-.done .marker {
-  background: var(--text);
-  border-color: var(--text);
+.done .marker,
+.current .marker {
+  border-color: var(--primary);
+  background: var(--primary);
   color: var(--surface);
+}
+
+.done:not(:last-child)::before {
+  background: var(--primary);
 }
 
 .current .marker {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--surface);
+  animation: pulse 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.smoke,
+.smokeDelay,
+.smokeLate {
+  opacity: 0;
+}
+
+.current .smoke,
+.current .smokeDelay,
+.current .smokeLate {
+  animation: steam 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.current .smokeDelay {
+  animation-delay: 0.45s;
+}
+
+.current .smokeLate {
+  animation-delay: 0.9s;
 }
 
 .current .label {
@@ -53,4 +96,50 @@
 
 .upcoming .label {
   color: var(--text-muted);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+@media (min-width: 768px) {
+  .step {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .current .marker,
+  .current .smoke,
+  .current .smokeDelay,
+  .current .smokeLate {
+    animation: none;
+  }
+
+  .current .smoke,
+  .current .smokeDelay,
+  .current .smokeLate {
+    opacity: 0.85;
+    transform: none;
+  }
 }

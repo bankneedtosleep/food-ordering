@@ -59,14 +59,24 @@
 }
 
 .notice {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
   margin-top: 0.75rem;
-}
-
-.notice a {
+  padding: 0.55rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
   font-weight: 700;
+  text-decoration: none;
 }
 
-.notice a:focus-visible {
+.notice:hover,
+.notice:focus-visible {
+  background: var(--bg);
+}
+
+.notice:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }

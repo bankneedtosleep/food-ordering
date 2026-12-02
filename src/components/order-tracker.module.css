@@ -1,3 +1,42 @@
+.stub {
+  position: relative;
+  width: min(22rem, 100%);
+  margin: 0.35rem auto 1.6rem;
+  padding: 0 1.35rem 1.15rem;
+  overflow: hidden;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.head {
+  position: relative;
+  width: calc(100% + 2.7rem);
+  margin: 0 -1.35rem 0.15rem;
+  padding: 1.15rem 1.35rem 0.85rem;
+  border-bottom: 1px dashed var(--text);
+}
+
+.head::before,
+.head::after {
+  content: "";
+  position: absolute;
+  bottom: -0.675rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.head::before {
+  left: -0.72rem;
+}
+
+.head::after {
+  right: -0.72rem;
+}
+
 .kicker {
   color: var(--primary);
   font-weight: 700;
@@ -13,8 +52,14 @@
 }
 
 .name {
-  margin-top: 0.35rem;
+  margin-top: 0.95rem;
   font-size: 1.25rem;
+}
+
+.when {
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+  font-size: 1rem;
 }
 
 .note,
